@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block extrahead %}
-  {% set og_title = page.meta.title if page.meta and page.meta.title else (page.title ~ " · " ~ config.site_name if page.title and not page.is_homepage else config.site_name ~ ", senior frontend engineer") %}
+  {% set og_title = page.meta.title if page.meta and page.meta.title else (page.title ~ " · " ~ config.site_name if page.title and not page.is_homepage else config.site_name ~ ", software engineer") %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ config.site_name }}">
   <meta property="og:title" content="{{ og_title }}">
@@ -10,7 +10,7 @@
   <meta property="og:image" content="{{ config.site_url }}assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="Tom Quách, senior frontend engineer: portfolio, CV and writing">
+  <meta property="og:image:alt" content="Tom Quách, software engineer: portfolio, CV and writing">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ og_title }}">
   <meta name="twitter:description" content="{{ config.site_description }}">
@@ -23,13 +23,13 @@
     "@type": "Person",
     "name": "Tom Quách",
     "alternateName": ["Tom Quach", "Quach Tri Thong"],
-    "jobTitle": "Senior Frontend Engineer",
+    "jobTitle": "Software Engineer",
     "description": "{{ config.site_description }}",
     "url": "{{ config.site_url }}",
     "image": "{{ config.site_url }}assets/tom-quach.jpg",
     "email": "mailto:qtthong1997@gmail.com",
     "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" },
-    "knowsAbout": ["React", "TypeScript", "React Native", "Frontend performance", "Internationalization", "Design systems", "CI/CD", "AI coding agents"],
+    "knowsAbout": ["React", "TypeScript", "React Native", "Node.js", "Frontend performance", "Internationalization", "Design systems", "CI/CD", "AI coding agents"],
     "sameAs": ["https://www.linkedin.com/in/tomquach1997/", "https://github.com/thongquach"]
   }
   </script>

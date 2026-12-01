@@ -1,6 +1,6 @@
 # Tom Quách
 
-Portfolio of Tom Quách, senior frontend engineer (React, TypeScript, React Native).
+Portfolio of Tom Quách, software engineer (React, TypeScript, React Native, Node.js).
 
 **Live site:** https://thongquach.github.io/
 

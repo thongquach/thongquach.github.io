@@ -6,7 +6,7 @@ description: How I cut the P95 load time of a new embedded frontend by 60% (10 s
 # Cutting page load time 60% on a new frontend
 
 <div class="tq-cs-meta" markdown>
-- **Role** Frontend engineer at Momos. I shipped the first feature of the new frontend, then owned its load time.
+- **Role** Software engineer at Momos. I shipped the first feature of the new frontend, then owned its load time.
 - **When** 2026-08 to 2026-09
 - **Stack** Server-rendered web app, Vite, brotli and gzip, CDN, real-user monitoring
 - **Result** P95 load time down 60% (10 s to 4 s)

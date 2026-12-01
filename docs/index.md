@@ -1,5 +1,5 @@
 ---
-title: Tom Quách, senior frontend engineer
+title: Tom Quách, software engineer
 hide:
   - navigation
   - toc
@@ -9,7 +9,7 @@ hide:
 
 <img class="tq-avatar" src="assets/tom-quach.jpg" alt="Portrait of Tom Quách" width="240" height="240" fetchpriority="high">
 
-<p class="tq-eyebrow">Senior frontend engineer · Ho Chi Minh City</p>
+<p class="tq-eyebrow">Software engineer · Ho Chi Minh City</p>
 
 <h1>Hi, I'm <span class="tq-grad">Tom Quách</span>.</h1>
 
