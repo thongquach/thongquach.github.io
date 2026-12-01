@@ -1,6 +1,7 @@
 title: Writing
 nav:
   - index.md
+  - By topic: tags.md
   - ai-agents
   - frontend
   - i18n

@@ -1,3 +1,11 @@
+---
+date: 2026-09-01
+tags:
+  - Frontend
+  - Performance
+  - Monitoring
+---
+
 # Diagnosing slow iframe mounts: separate the metric from the mechanism
 
 **Date:** 2026-09

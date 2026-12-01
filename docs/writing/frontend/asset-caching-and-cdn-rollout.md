@@ -1,3 +1,10 @@
+---
+date: 2026-08-01
+tags:
+  - Frontend
+  - Performance
+---
+
 # Asset caching and putting a CDN in front of an SSR app
 
 **Date:** 2026-08

@@ -1,3 +1,12 @@
+---
+date: 2024-09-11
+tags:
+  - Architecture
+  - Migrations
+  - React
+  - Decisions
+---
+
 # Decision: adopting zustand alongside redux
 
 **Date:** 2024-09-11 to 2024-09-16

@@ -1,3 +1,10 @@
+---
+date: 2026-08-01
+tags:
+  - Email
+  - Decisions
+---
+
 # Choosing an embeddable email editor: criteria, the drag-and-drop question and the 2026 landscape
 
 **Date:** 2026-08

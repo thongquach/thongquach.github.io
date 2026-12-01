@@ -1,3 +1,10 @@
+---
+date: 2026-01-22
+tags:
+  - i18n
+  - Migrations
+---
+
 # i18n migration pitfalls: t() without hooks, TS-only key checks, AI behaviour drift, global t() collisions
 
 **Date:** 2026-01-22 to 2026-03-17

@@ -1,3 +1,11 @@
+---
+date: 2026-09-30
+tags:
+  - CI and tooling
+  - Performance
+  - Testing
+---
+
 # Speeding up CI across four repos: two rounds, timings and risks
 
 **Date:** 2026-09-30 to 2026-10-29

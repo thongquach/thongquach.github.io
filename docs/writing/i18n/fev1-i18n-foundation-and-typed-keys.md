@@ -1,3 +1,9 @@
+---
+date: 2026-01-20
+tags:
+  - i18n
+---
+
 # i18n foundation: nested per-module locale files with compile-time key checks
 
 **Date:** 2026-01-20 to 2026-03-16

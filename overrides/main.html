@@ -16,4 +16,41 @@
   <meta name="twitter:description" content="{{ config.site_description }}">
   <meta name="twitter:image" content="{{ config.site_url }}assets/og-card.png">
   <meta name="theme-color" content="#2563eb">
+  {% if page.is_homepage %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Tom Quách",
+    "alternateName": ["Tom Quach", "Quach Tri Thong"],
+    "jobTitle": "Senior Frontend Engineer",
+    "description": "{{ config.site_description }}",
+    "url": "{{ config.site_url }}",
+    "image": "{{ config.site_url }}assets/tom-quach.jpg",
+    "email": "mailto:qtthong1997@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" },
+    "knowsAbout": ["React", "TypeScript", "React Native", "Frontend performance", "Internationalization", "Design systems", "CI/CD", "AI coding agents"],
+    "sameAs": ["https://www.linkedin.com/in/tomquach1997/", "https://github.com/thongquach"]
+  }
+  </script>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  {% if config.extra.goatcounter %}
+  <script data-goatcounter="https://{{ config.extra.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof document$ === "undefined") return;
+      var first = true;
+      document$.subscribe(function () {
+        if (first) { first = false; return; }
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: location.pathname + location.search });
+        }
+      });
+    });
+  </script>
+  {% endif %}
 {% endblock %}

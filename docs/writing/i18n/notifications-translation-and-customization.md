@@ -1,3 +1,9 @@
+---
+date: 2026-05-06
+tags:
+  - i18n
+---
+
 # Translating notifications: backend rules, and the cost of fully custom templates
 
 **Date:** 2026-05-06 to 2026-08-31

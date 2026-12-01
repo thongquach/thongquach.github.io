@@ -1,3 +1,10 @@
+---
+date: 2025-08-21
+tags:
+  - Architecture
+  - Migrations
+---
+
 # Lessons from migrating a React app to a new monorepo: iframes, base URLs, endpoint constants, shared package
 
 **Date:** 2025-08-21 to 2026-02-12

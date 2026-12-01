@@ -1,3 +1,10 @@
+---
+date: 2026-03-31
+tags:
+  - Frontend
+  - React
+---
+
 # Raw HTML in the UI: sanitize at the source, avoid dangerouslySetInnerHTML
 
 **Date:** 2026-03-31

@@ -1,3 +1,9 @@
+---
+date: 2024-09-17
+tags:
+  - Frontend
+---
+
 # SVGs and icons: size, naming, dedupe, and image vs component
 
 **Date:** 2024-09-17 to 2026-02-24

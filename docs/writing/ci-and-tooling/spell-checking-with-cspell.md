@@ -1,3 +1,9 @@
+---
+date: 2025-05-19
+tags:
+  - CI and tooling
+---
+
 # CSpell in practice: words vs ignoreWords, editor vs CI, and why we removed it
 
 **Date:** 2025-05-19 to 2026-11-27

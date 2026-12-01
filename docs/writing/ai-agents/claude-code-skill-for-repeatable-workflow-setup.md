@@ -1,3 +1,9 @@
+---
+date: 2026-10-27
+tags:
+  - AI agents
+---
+
 # Encoding a repeatable process as a Claude Code skill (building automations from a mapping sheet)
 
 **Date:** 2026-10-27

@@ -1,3 +1,10 @@
+---
+date: 2026-09-24
+tags:
+  - AI agents
+  - Testing
+---
+
 # Managing AI agents: verification is the bottleneck, context engineering is the lever
 
 **Date:** 2026-09-24

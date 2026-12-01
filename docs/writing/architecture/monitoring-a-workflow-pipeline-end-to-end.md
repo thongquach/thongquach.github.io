@@ -1,3 +1,11 @@
+---
+date: 2026-08-02
+tags:
+  - Architecture
+  - Monitoring
+  - Workflow engine
+---
+
 # Monitoring a multi-service workflow pipeline: map every hop, then pick the right mechanism
 
 **Date:** 2026-08-02 to 2026-08-06

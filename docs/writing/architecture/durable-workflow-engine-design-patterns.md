@@ -1,3 +1,10 @@
+---
+date: 2026-07-01
+tags:
+  - Architecture
+  - Workflow engine
+---
+
 # Design patterns for a workflow engine built on a durable-execution runtime
 
 **Date:** 2026-07

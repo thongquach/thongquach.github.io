@@ -1,3 +1,9 @@
+---
+date: 2026-09-01
+tags:
+  - AI agents
+---
+
 # Organizing Claude Code instruction files: eager versus lazy
 
 **Date:** 2026-09

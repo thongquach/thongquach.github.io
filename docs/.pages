@@ -1,4 +1,5 @@
 nav:
   - Portfolio: index.md
+  - case-studies
   - achievements
   - writing

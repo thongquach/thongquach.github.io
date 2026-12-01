@@ -1,3 +1,10 @@
+---
+date: 2026-07-23
+tags:
+  - Email
+  - Decisions
+---
+
 # Decision: piloting Amazon SES alongside SendGrid
 
 **Date:** 2026-07-23

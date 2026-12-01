@@ -1,3 +1,9 @@
+---
+date: 2025-04-22
+tags:
+  - AI agents
+---
+
 # Getting better results from Cursor: prompt tips and a debugging case study
 
 **Date:** 2025-04-22 to 2025-06-11

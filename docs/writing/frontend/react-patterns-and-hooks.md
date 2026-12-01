@@ -1,3 +1,10 @@
+---
+date: 2024-09-12
+tags:
+  - Frontend
+  - React
+---
+
 # React patterns: exhaustive deps, no wrapper hooks, styled-components outside render, typed Redux hooks
 
 **Date:** 2024-09-12 to 2025-03-24

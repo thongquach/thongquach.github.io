@@ -1,3 +1,10 @@
+---
+date: 2026-08-28
+tags:
+  - Incidents
+  - Monitoring
+---
+
 # Incident: corporate TLS 1.2 inspection vs a TLS 1.3-only CDN, and boot-rate alerting
 
 **Date:** 2026-08-28 to 2026-09-04

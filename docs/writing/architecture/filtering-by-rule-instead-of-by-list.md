@@ -1,3 +1,10 @@
+---
+date: 2026-10-01
+tags:
+  - Architecture
+  - Workflow engine
+---
+
 # Filtering by rule instead of by list: treating "which stores?" as a matching rule
 
 **Date:** 2026-10

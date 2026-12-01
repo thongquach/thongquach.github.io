@@ -1,3 +1,9 @@
+---
+date: 2026-03-30
+tags:
+  - i18n
+---
+
 # Why flat i18n keys: i18next-cli, reuse, and AI-created duplicates
 
 **Date:** 2026-03-30 to 2026-06-04

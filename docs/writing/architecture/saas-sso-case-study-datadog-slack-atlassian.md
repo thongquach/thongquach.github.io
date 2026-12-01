@@ -1,3 +1,9 @@
+---
+date: 2026-08-21
+tags:
+  - Architecture
+---
+
 # SaaS SSO case study: how Datadog, Slack and Atlassian model login methods and auth policy
 
 **Date:** 2026-08-21

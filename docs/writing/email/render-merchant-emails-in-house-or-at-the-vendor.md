@@ -1,3 +1,10 @@
+---
+date: 2026-08-01
+tags:
+  - Email
+  - Decisions
+---
+
 # Who renders merchant-designed emails: in-house with a real template engine, or at the email vendor?
 
 **Date:** 2026-08

@@ -1,3 +1,12 @@
+---
+date: 2026-10-15
+tags:
+  - CI and tooling
+  - Performance
+  - Migrations
+  - Decisions
+---
+
 # Native toolchain for CI speed: TypeScript 7, oxlint, oxfmt, Vitest 5, Vite+
 
 **Date:** 2026-10-15

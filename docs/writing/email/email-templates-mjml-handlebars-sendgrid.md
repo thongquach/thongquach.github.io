@@ -1,3 +1,9 @@
+---
+date: 2025-02-20
+tags:
+  - Email
+---
+
 # Working with email templates: client limits, MJML, Handlebars, SendGrid pitfalls and hidden coupling
 
 **Date:** 2025-02-20 to 2025-03-18

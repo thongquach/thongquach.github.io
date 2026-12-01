@@ -1,3 +1,10 @@
+---
+date: 2026-09-01
+tags:
+  - AI agents
+  - Testing
+---
+
 # Testing tickets with Claude and Playwright
 
 **Date:** 2026-09

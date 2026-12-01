@@ -1,3 +1,9 @@
+---
+date: 2026-10-01
+tags:
+  - AI agents
+---
+
 # Managing AI coding agents like a team
 
 **Date:** 2026-10

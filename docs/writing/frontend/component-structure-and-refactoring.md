@@ -1,3 +1,10 @@
+---
+date: 2024-10-03
+tags:
+  - Frontend
+  - React
+---
+
 # Component structure: split giant files, call APIs where used, refactor opportunistically
 
 **Date:** 2024-10-03 to 2025-05-23

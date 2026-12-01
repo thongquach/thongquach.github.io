@@ -1,3 +1,10 @@
+---
+date: 2025-09-30
+tags:
+  - Frontend
+  - React
+---
+
 # Feature flags: one structure, fail-open vs fail-closed, and cleanup after GA
 
 **Date:** 2025-09-30 to 2026-04-02

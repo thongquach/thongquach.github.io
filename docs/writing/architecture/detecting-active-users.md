@@ -1,3 +1,9 @@
+---
+date: 2026-11-06
+tags:
+  - Architecture
+---
+
 # Detecting active users for round-robin assignment: front-end signal, back-end record
 
 **Date:** 2026-11-06 to 2026-11-09

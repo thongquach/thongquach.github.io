@@ -1,3 +1,10 @@
+---
+date: 2026-10-15
+tags:
+  - Architecture
+  - Migrations
+---
+
 # One access check for every ticket surface: a single source of truth for "may this person act on this ticket"
 
 **Date:** 2026-10-15

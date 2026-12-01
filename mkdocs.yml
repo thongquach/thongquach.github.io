@@ -46,6 +46,7 @@ theme:
 
 extra:
   generator: false
+  goatcounter: thongquach
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/thongquach
@@ -83,6 +84,26 @@ markdown_extensions:
 plugins:
   - search
   - awesome-pages
+  - tags:
+      tags_file: writing/tags.md
+  - rss:
+      match_path: "writing/[^/]+/.*"
+      use_git: false
+      date_from_meta:
+        as_creation: date
+        default_time: "09:00"
+        default_timezone: Asia/Ho_Chi_Minh
+      categories:
+        - tags
+      abstract_chars_count: 280
+      length: 50
+      feed_title: Tom Quách · Writing
+      feed_description: Technical notes on frontend, i18n, CI, architecture and AI coding agents.
+      image: https://thongquach.github.io/assets/og-card.png
+      json_feed_enabled: false
+      feeds_filenames:
+        rss_created: feed_rss_created.xml
+        rss_updated: feed_rss_updated.xml
 
 extra_css:
   - stylesheets/extra.css

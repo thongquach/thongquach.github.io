@@ -1,3 +1,10 @@
+---
+date: 2026-07-14
+tags:
+  - Frontend
+  - Performance
+---
+
 # Image uploads: size and dimension caps, compression, CDN delivery
 
 **Date:** 2026-07-14 to 2026-09-17

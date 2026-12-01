@@ -1,3 +1,11 @@
+---
+date: 2026-11-01
+tags:
+  - Architecture
+  - Migrations
+  - Workflow engine
+---
+
 # Running two generations of a classification pipeline in parallel
 
 **Date:** 2026-11

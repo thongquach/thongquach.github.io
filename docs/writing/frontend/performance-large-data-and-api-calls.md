@@ -1,3 +1,10 @@
+---
+date: 2025-01-23
+tags:
+  - Frontend
+  - Performance
+---
+
 # Front-end performance with large data: don't fetch all, mind O(n^2), cut redundant API calls
 
 **Date:** 2025-01-23 to 2025-10-09

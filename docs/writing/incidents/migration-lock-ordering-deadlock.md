@@ -1,3 +1,10 @@
+---
+date: 2026-08-01
+tags:
+  - Incidents
+  - Migrations
+---
+
 # Incident lesson: a schema migration deadlocked against live traffic, and the first fix missed
 
 **Date:** 2026-08

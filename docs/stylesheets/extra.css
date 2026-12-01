@@ -720,3 +720,89 @@
 [data-md-color-scheme="slate"] .metric {
   background-image: linear-gradient(120deg, #60a5fa 0%, #22d3ee 100%);
 }
+
+/* ---------- Hero portrait ---------- */
+.md-typeset .tq-avatar {
+  display: block;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 0 1.2rem;
+  padding: 3px;
+  background: var(--tq-gradient);
+  box-shadow: 0 18px 40px -18px rgba(37, 99, 235, 0.55);
+}
+@media (min-width: 60em) {
+  .tq-hero {
+    padding-right: 17rem;
+  }
+  .md-typeset .tq-avatar {
+    position: absolute;
+    right: 0;
+    top: 3.6rem;
+    width: 14rem;
+    height: 14rem;
+    margin: 0;
+    padding: 4px;
+  }
+}
+
+/* ---------- Case studies ---------- */
+.tq-stats:has(> .tq-stat:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.md-typeset .tq-stats {
+  margin: 1.2rem 0 2rem;
+}
+.md-typeset .tq-cs-meta ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1.4rem;
+}
+.md-typeset .tq-cs-meta li {
+  margin: 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--tq-accent);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--tq-muted);
+}
+.md-typeset .tq-cs-meta li strong {
+  display: block;
+  color: var(--tq-ink);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.md-typeset .tq-cs-meta li strong + * { display: inline; }
+@media (max-width: 45em) {
+  .md-typeset .tq-cs-meta ul,
+  .tq-stats:has(> .tq-stat:nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+  .tq-stats:has(> .tq-stat:nth-child(3):last-child) .tq-stat {
+    border-left: 0;
+    border-top: 1px solid var(--tq-border);
+  }
+  .tq-stats:has(> .tq-stat:nth-child(3):last-child) .tq-stat:first-child {
+    border-top: 0;
+  }
+}
+@media (min-width: 45.01em) and (max-width: 60em) {
+  .tq-stats:has(> .tq-stat:nth-child(3):last-child) .tq-stat:nth-child(3) {
+    border-left: 1px solid var(--tq-border);
+    border-top: 0;
+  }
+}
+.md-typeset .tq-stat span {
+  display: block;
+  margin-top: 0.3rem;
+  line-height: 1.45;
+}
+.md-typeset .tq-stats:has(> .tq-stat:nth-child(3):last-child) .tq-stat strong {
+  font-size: 1.25rem;
+}

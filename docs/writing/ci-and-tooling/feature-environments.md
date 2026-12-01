@@ -1,3 +1,9 @@
+---
+date: 2026-02-25
+tags:
+  - CI and tooling
+---
+
 # Feature environments: spinning up a full four-service preview env
 
 **Date:** 2026-02-25

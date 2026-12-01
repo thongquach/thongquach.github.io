@@ -1,3 +1,10 @@
+---
+date: 2024-10-01
+tags:
+  - Frontend
+  - Testing
+---
+
 # Small hygiene rules: select tests by data attributes, stop shipping debug logs
 
 **Date:** 2024-10-01 to 2026-02-02

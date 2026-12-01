@@ -1,3 +1,10 @@
+---
+date: 2026-08-01
+tags:
+  - Frontend
+  - Performance
+---
+
 # Where page load time goes: delivery, payload, then the API chain
 
 **Date:** 2026-08

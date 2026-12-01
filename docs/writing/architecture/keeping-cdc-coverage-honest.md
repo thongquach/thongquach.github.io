@@ -1,3 +1,10 @@
+---
+date: 2026-11-01
+tags:
+  - Architecture
+  - Monitoring
+---
+
 # Keeping data-pipeline coverage honest: syncing an operational database to analytics stores
 
 **Date:** 2026-11
