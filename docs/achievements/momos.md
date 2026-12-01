@@ -1,6 +1,6 @@
 # Momos
 
-Frontend Software Engineer II, 8/2024 – present. American startup: an all-in-one engagement platform for restaurants. Web (two React frontends), React Native mobile, Node backends and a workflow engine.
+Software Engineer, 8/2024 – present. American startup: an all-in-one engagement platform for restaurants. Web (two React frontends), React Native mobile, Node backends and a workflow engine.
 
 <div class="tq-achievements" markdown>
 

@@ -34,7 +34,7 @@
 <!-- --8<-- [start:experience] -->
 ## Work experience
 
-<p class="role"><strong>Momos</strong> - Frontend Software Engineer II<span class="date">8/2024 - Present</span></p>
+<p class="role"><strong>Momos</strong> - Software Engineer<span class="date">8/2024 - Present</span></p>
 
 - American startup - all-in-one engagement platform for restaurants.
 - Web & Platform:
