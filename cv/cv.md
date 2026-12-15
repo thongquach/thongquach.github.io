@@ -39,16 +39,17 @@
 - American startup - all-in-one engagement platform for restaurants.
 - Web & Platform:
     - Implemented the first feature in the new FEv2 codebase, embedded into the host FEv1 via iFrame, and cut its P95 load time **60%** (10s → 4s) and payload **6.6MB → 1.5MB** with a CDN, pre-compressed assets and immutable cache headers.
-    - Led i18n migration from POC to GA as **FE Lead** — **12 languages, 30 modules** across FE and backend notifications, with supporting hooks, glossary, automated key-generation and Claude skills. Shipped with zero regressions.
+    - Led i18n migration from POC to GA as **FE Lead** — **12 languages, 30 modules** across FE and backend notifications, with hooks, glossary, key generation and Claude skills. Zero regressions.
     - Owned FE CI/CD: moved checks to self-hosted runners, wired the FEv2 unit test suite into CI, and cut test time **~50%** (E2E 15 → 8 min, unit 11–17 → ~5 min).
     - Built the company-wide **type-safe feature flag system**, deprecating legacy hooks, unifying v1/v2 behavior, and driving post-GA flag cleanup.
-    - Cut Form Permissions load time from **~1m → 10-25s** and memory use **6.4GB → 0.43GB**, eliminating crashes, by paginating, removing sequential API calls, and optimizing heavy FE calculations and BE queries using CTEs.
+    - Cut Form Permissions load time from **~1m → 10-25s** and memory use **6.4GB → 0.43GB**, eliminating crashes, by paginating, cutting sequential API calls, and optimizing FE calculations and BE queries (CTEs).
     - Improved P75 load time of Analytics by **13%** by eliminating **41-97%** of unnecessary API calls on key pages (verified on Datadog); optimized Assigning & Mentioning to serve **20k+ users**.
     - Built the FE for flagship launches: **Operator Report, User Roles (enterprise RBAC), Incident Analytics, and Cases-as-Feedback.**
+    - Cut a scheduled SLA job from **~11 min** with recurring timeouts to **~3 min** with none (**3.5× US, 5× SG**).
     - Led the migration from Redux to Zustand, reducing boilerplate and improving TypeScript.
     - Added credential redaction to all outbound request logs.
 - Automation (Workflows):
-    - Owned the legacy → **Automation 3.0** migration: convertibility report, rollback plan, runbook and **~30 parity fixes**.
+    - Owned the legacy → **Automation 3.0** migration: 42-behaviour audit, **~30 parity fixes**, retry-safe run starts (**0 duplicate or failed runs**), first merchant waves live on US prod.
     - Built a self-service migration tool for Support with dry run and **one-click undo**.
     - Extended workflows to Surveys, Reviews and Messages, with AI-tag triggers.
     - Cut false failure alerts and added auto-retry for stuck workflows.

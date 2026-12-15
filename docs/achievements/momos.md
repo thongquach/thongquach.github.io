@@ -21,12 +21,12 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 
 ### Cross-repo translation glossary and glossary-aware AI translation
 
-**When:** 2026-06 – 2026-11 · **Tags:** `i18n` `fullstack` `ai-agents` `devex`
+**When:** 2026-06 – 2026-12 · **Tags:** `i18n` `fullstack` `ai-agents` `devex`
 
 - **CV bullet:** Built a canonical translation glossary shared by four codebases (two frontends, backend, mobile) and fed its terms to the AI email translator, so domain terms read the same everywhere.
 - **Short:** Built one translation glossary for four codebases and the AI translator.
 - **Details:** The glossary is one CSV that every repo references, with agent rules and a drift audit for compound strings. Term corrections (the Thai word for ticket, and the word for case in French-Canadian, Thai and Vietnamese) were propagated across all four repos at once.
-- **Sources:** merged PR history; work log (2026-09, 2026-11)
+- **Sources:** merged PR history; work log (2026-09, 2026-11, 2026-12)
 
 ### Backend contract for localized notifications
 
@@ -113,9 +113,18 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 - **Sources:** TomQuach_27102026; CV artifact (a1, a2); merged PR history (96 PRs); work log; roadmap
 - **Write-up:** [Design patterns for a workflow engine built on a durable-execution runtime](../writing/architecture/durable-workflow-engine-design-patterns.md)
 
+### AND/OR condition groups in the workflow builder
+
+**When:** 2026-12 · **Tags:** `fullstack` `frontend` `backend` `product` `i18n`
+
+- **CV bullet:** Built nested AND/OR condition groups for If/Else and Switch steps in the workflow builder, with plain-sentence summaries in 12 languages and validation at save.
+- **Short:** Added nested AND/OR conditions to the workflow builder.
+- **Details:** Authors can mix trigger, live-ticket and step data in nested groups (up to 5 levels, 10 conditions per branch and 100 branches per Switch), and each condition card reads as a plain sentence. Existing single conditions compile byte-identically, checked against a golden file from master and on every saved Switch workflow. 14 PRs merged in six days; a dry run of the new save-time validation against all 532 saved production workflows refused none. Built and merged; production rollout in progress as of mid-December 2026.
+- **Sources:** merged PR history (14 PRs); work log (2026-12)
+
 ### Workflows for every feedback type with AI-tag triggers
 
-**When:** 2026-09 – 2026-11 · **Tags:** `fullstack` `backend` `product` `ai-agents`
+**When:** 2026-09 – 2026-12 · **Tags:** `fullstack` `backend` `product` `ai-agents`
 
 - **CV bullet:** Extended workflows to Surveys, Reviews and Messages, with AI-tag triggers.
 - **Short:** Extended workflows to surveys, reviews and messages with AI triggers.
@@ -128,19 +137,19 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 
 **When:** 2026-08 – 2026-12 · **Tags:** `migration` `backend` `fullstack` `reliability` `leadership`
 
-- **CV bullet:** Owned the legacy → Automation 3.0 migration: convertibility report, rollback plan, before/after snapshots, monitoring runbook and ~30 parity fixes.
-- **Short:** Led the legacy → Automation 3.0 migration with ~30 parity fixes.
-- **Details:** Started with audits that cut hundreds of suspected gaps down to the real ones, wrote per-account migrators for cases, reviews, surveys, messages and assignment rules, ran adversarial review rounds, then feature-froze the legacy engine and hid it for new accounts.
-- **Sources:** TomQuach_01122026.docx; CV artifact (a1); merged PR history (44 PRs); work log; roadmap
+- **CV bullet:** Owned the legacy → Automation 3.0 migration: 42-behaviour audit, ~30 parity fixes, retry-safe run starts (0 duplicate or failed runs), first merchant waves live on US prod.
+- **Short:** Led the legacy → Automation 3.0 migration; first merchant waves live.
+- **Details:** Started with audits that cut hundreds of suspected gaps down to the real ones, wrote per-account migrators for cases, reviews, surveys, messages and assignment rules, ran adversarial review rounds, then feature-froze the legacy engine and hid it for new accounts. Audited 42 legacy behaviours and recorded where the new engine deliberately differs; a 48-hour production watch after the parity release stayed green (32 checks, 0 failed runs, 0 alerts). Set one rulebook for every feedback type: switch-on, notice and age gates measured when a run starts, and designed skips that end a run without an error alert. Made run starts retry-safe: across the first 581 runs there were no duplicates and no failures. Caught a legacy editor save bug that would have turned 27 dead assignment rules into rules that assign every case, and fixed a delivery-platform reply path before any reply was dropped. The first merchant accounts then switched over in waves on US prod.
+- **Sources:** TomQuach_01122026.docx; CV artifact (a1); merged PR history (44 PRs); work log; roadmap; release tickets (2026-12)
 - **Write-up:** [Running two generations of a classification pipeline in parallel](../writing/architecture/running-two-generations-of-a-pipeline-in-parallel.md)
 
 ### Self-service migration tool for Support
 
-**When:** 2026-11 · **Tags:** `fullstack` `product` `migration` `devex`
+**When:** 2026-11 – 2026-12 · **Tags:** `fullstack` `product` `migration` `devex`
 
-- **CV bullet:** Built a self-service migration tool for Support with dry run and one-click undo.
+- **CV bullet:** Built a self-service migration tool for Support with dry run, rule-by-rule review and one-click undo.
 - **Short:** Built a support migration tool with dry run and one-click undo.
-- **Details:** Support can check, switch over and undo an account's migration from the internal tools, behind a human review gate. Built and merged in one day.
+- **Details:** Support can check, switch over and undo an account's migration from the internal tools, behind a human review gate. Built and merged in one day. Support reviews every migrated rule in the browser, field by field and grouped by conversion pattern, and a switch-over that leaves legacy rules on needs explicit confirmation. A load test found that a brand with 6,659 workflows took 11 s per case because each event wrote a 19.6 MB log line; after bounding it to about 16 KB, a brand with 2,159 workflows evaluates in under 100 ms, and the per-brand cap was set to 1,200 from that evidence.
 - **Sources:** TomQuach_01122026.docx; work log (2026-11); roadmap
 
 ### Workflow reliability and monitoring
@@ -149,7 +158,7 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 
 - **CV bullet:** Cut false failure alerts and added auto-retry for stuck workflows.
 - **Short:** Cut false workflow failure alerts and auto-retried stuck runs.
-- **Details:** The run-status poller now syncs every in-flight run instead of the oldest 200, a deliberate skip closes as cancelled rather than failed, failed starts retry and stuck starts close, and per-engine counters, data-quality tests and a monitoring runbook with calibrated thresholds watch the pipeline.
+- **Details:** The run-status poller now syncs every in-flight run instead of the oldest 200, a deliberate skip closes as cancelled rather than failed, failed starts retry and stuck starts close, every run that ends failed writes one structured log line that feeds a production alert, and per-engine counters, data-quality tests and a monitoring runbook with calibrated thresholds watch the pipeline.
 - **Sources:** TomQuach_01122026.docx; work log; roadmap
 - **Write-up:** [Monitoring a multi-service workflow pipeline](../writing/architecture/monitoring-a-workflow-pipeline-end-to-end.md)
 
@@ -333,11 +342,11 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 
 ### Company-wide type-safe feature flag system
 
-**When:** 2025-10 – 2026-04 · **Tags:** `frontend` `architecture` `devex` `performance`
+**When:** 2025-10 – 2026-12 · **Tags:** `frontend` `architecture` `devex` `performance`
 
 - **CV bullet:** Built the company-wide type-safe feature flag system, deprecating legacy hooks, unifying behavior across both frontends, and driving post-launch flag cleanup.
 - **Short:** Built type-safe feature flags and drove post-launch cleanup.
-- **Details:** Only known flag names compile; the backend adopted a matching middleware. Found that the two frontends disagreed on flags with no config and aligned them. Showed the cost of stale flags: one feature launched two years earlier still triggered two unused API calls.
+- **Details:** Only known flag names compile; the backend adopted a matching middleware. Found that the two frontends disagreed on flags with no config and aligned them. Showed the cost of stale flags: one feature launched two years earlier still triggered two unused API calls. Later moved every flag in the older frontend onto the one hook, with a fail-closed option for flags that must default to off.
 - **Sources:** TomQuach_01122026.docx; CV artifact (m3); recognition record (Oct 2025, Mar and Apr 2026)
 - **Write-up:** [Feature flags: one structure, fail-open vs fail-closed, and cleanup after GA](../writing/frontend/feature-flags.md)
 
@@ -380,6 +389,15 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 - **Write-up:** [Image uploads: size and dimension caps, compression, CDN delivery](../writing/frontend/images-and-upload-size-caps.md)
 
 ## CI/CD and developer experience
+
+### Workflow action scripts deploy automatically
+
+**When:** 2026-11 – 2026-12 · **Tags:** `ci-cd` `devex` `reliability`
+
+- **CV bullet:** Made workflow action scripts deploy automatically with each release, removing a manual step that had left merged changes undeployed.
+- **Short:** Automated deployment of workflow action scripts.
+- **Details:** Scripts changed on 6 days in one month, but production got the manual deploy on only one of them. The deploy now pushes scripts when their contents change, on staging merges and production promotes only, and a redeploy with no change pushes nothing. US production received 16 scripts in 2.6 s with no manual step.
+- **Sources:** merged PR history; release ticket (2026-12)
 
 ### Owned CI/CD and halved test time
 
@@ -468,6 +486,15 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 - **Short:** Redesigned a timing-out batch job as fan-out with checkpoints.
 - **Sources:** CV artifact (m16)
 
+### Scheduled SLA job 3 to 5 times faster with zero timeouts
+
+**When:** 2026-12 · **Tags:** `reliability` `backend` `performance` `data`
+
+- **CV bullet:** Cut a scheduled SLA job from ~11 min with recurring timeouts to ~3 min with none (3.5× US, 5× SG).
+- **Short:** Made a timing-out SLA job 3.5 to 5 times faster.
+- **Details:** The two-hourly job that labels SLA breaches hit its 900 s limit on 12 of 84 US runs. About 94% of its writes re-saved breaches it had already recorded, each firing a database trigger. Rewrote it to insert only new breaches, stopped reading resolved tickets, narrowed the look-back from 30 to 7 days after measuring the query on the largest account, and replaced a transaction wrapper that cloned the database schema on every call. US median 643 s → 184 s and Singapore 344 s → 69 s, with no timeouts since.
+- **Sources:** release ticket verification (2026-12); merged PR history; work log
+
 ### Observability and alerting hardening
 
 **When:** 2026-07 – 2026-09 · **Tags:** `reliability` `backend` `data`
@@ -522,6 +549,15 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 - **CV bullet:** Merged 909 pull requests across 14 repositories since August 2024, spanning both frontends, both backends, mobile, data and infrastructure.
 - **Short:** 909 merged PRs across 14 repos.
 - **Sources:** merged PR history
+
+### AI end-to-end testing tool evaluation
+
+**When:** 2026-11 – 2026-12 · **Tags:** `testing` `ai-agents`
+
+- **CV bullet:** Evaluated an AI end-to-end testing tool against in-house AI agents: on the workflow builder, in-house agents found 8 of 10 confirmed bugs and the tool's best run found 4.
+- **Short:** Benchmarked an AI testing tool against in-house agents.
+- **Details:** Ran a four-week hands-on evaluation: a survey bug bash (8 findings, 7 real, about $8 in total), a head-to-head on the workflow builder, and a saved 13-test regression suite run repeatedly for flakiness and cost. Short distilled knowledge entries helped the tool, while whole spec files made it worse.
+- **Sources:** evaluation ticket (2026-12); work log (2026-12-02..03)
 
 
 </div>

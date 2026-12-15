@@ -29,6 +29,6 @@ Four projects told end to end: the problem, what I did, the measured results and
 -   <span class="metric">End to end</span>
     **[Migrating customer automations to a new workflow engine](automation-platform-migration.md)**
 
-    Parity fixes, a self-service migration tool with dry run and undo, and a monitoring plan for the gaps two engines leave between them.
+    Parity fixes, retry-safe run starts, a self-service migration tool with dry run and undo, and the first merchant waves live on production.
 
 </div>

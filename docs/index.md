@@ -71,7 +71,7 @@ hide:
 -   <span class="metric">End to end</span>
     **Automation platform migration**
 
-    Owned the move of customers' automation rules to a new workflow engine: reports, rollback plan, about 30 parity fixes, and a self-service migration tool with dry run and one-click undo.
+    Owned the move of customers' automation rules to a new workflow engine: reports, rollback plan, about 30 parity fixes, a self-service migration tool with dry run and one-click undo, and the first merchant accounts live with 0 duplicate or failed runs.
 
     [Read the case study :octicons-arrow-right-16:](case-studies/automation-platform-migration.md)
 

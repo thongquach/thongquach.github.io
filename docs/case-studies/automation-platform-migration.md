@@ -9,13 +9,13 @@ description: How I moved customer automation rules from a legacy engine to a new
 - **Role** Owned the migration, plus the workflow builder it moved customers onto
 - **When** 2026-08 to 2026-12
 - **Stack** NodeJS, React, a durable workflow engine, SQL, dbt data tests
-- **Result** Legacy rules moved to the new engine with about 30 parity fixes and a monitoring runbook
+- **Result** About 30 parity fixes, retry-safe run starts and the first merchant accounts live on the new engine
 </div>
 
 <div class="tq-stats">
   <div class="tq-stat"><strong>~30</strong><span>parity fixes so the new engine behaves like the old one</span></div>
   <div class="tq-stat"><strong>5</strong><span>per-account migrators: cases, reviews, surveys, messages, assignment rules</span></div>
-  <div class="tq-stat"><strong>5 of 12</strong><span>pipeline steps visible to monitoring when I audited it</span></div>
+  <div class="tq-stat"><strong>0 of 581</strong><span>runs duplicated or failed after run starts became retry-safe</span></div>
 </div>
 
 ## The problem
@@ -65,13 +65,26 @@ One detail I check carefully is time. A delay of up to 48 hours followed by a 36
 
 I also built a self-service tool so Support can check an account, switch it over and undo it. It has a dry run and one-click undo, and it sits behind a human review step.
 
+### Going live
+
+Before moving any merchant, I closed the last gaps and proved the new engine on real traffic.
+
+- **Audit of 42 legacy behaviours.** For each one I recorded whether the new engine matches it or deliberately differs. After the parity release, a 48-hour production watch stayed green: 32 checks, no failed runs, no alerts.
+- **One rulebook for every feedback type.** Every run now checks the same gates when it starts: was automation switched on before this ticket arrived, and is the ticket inside the age and notice windows the legacy engine used. A run that should not act ends as a designed skip, which raises no error alert.
+- **Retry-safe run starts.** Each start carries one event id, so a retried message cannot start a second run. Across the first 581 runs there were no duplicates and no failures.
+- **Scale test.** A brand with 6,659 workflows took 11 s per case, past the caller's 10 s limit, because each event wrote a 19.6 MB log line. After capping that line at about 16 KB, a brand with 2,159 workflows evaluated in under 100 ms. I set the per-brand limit from that measured range.
+- **Catching bad rules before they moved.** The legacy editor had saved 27 assignment rules with an empty form list. The old engine read that as "match nothing", but the new one would have read it as "match everything" and assigned every case. I traced the cause to a slow-loading page and kept those rules out of the migration.
+- **Waves.** First internal accounts, then merchant accounts in small waves on US production, each switched over through the Support tool with the legacy rules turned off.
+
 ## Results
 
 | | Before | After |
 | --- | --- | --- |
 | Rule engine | Legacy rule engine | Visual workflows on a durable engine |
 | Gaps vs old behaviour | Hundreds of suspected | About 30 real ones, each fixed |
-| Visibility of the reply pipeline | 5 of 12 steps visible | Per-engine counts, volume floors and hourly data checks designed |
+| Visibility of the reply pipeline | 5 of 12 steps visible | An alert on every failed run, plus per-engine counts, volume floors and hourly data checks designed |
+| Duplicate or failed runs | Retries could start a second run | 0 of the first 581 runs |
+| Merchant accounts on the new engine | None | First waves live on US production |
 | Switching an account | No migration path | Convertibility report, rollback plan, Support tool with dry run and undo |
 | Legacy engine | Open to new features | Feature-frozen and hidden for new accounts |
 
@@ -80,6 +93,7 @@ I also built a self-service tool so Support can check an account, switch it over
 - **Silent failure is the real risk in a migration.** Error alerts catch loud breakage. Volume floors catch "the system quietly does less".
 - **Map the chain before writing monitors.** Drawing every step and marking what is visible showed that most of the risk sat in the blind spots.
 - **Test the failure path before trusting it.** The audit found the engine's only failure hook pointed at a channel that did not exist, so every failure had been dropped. A handler is not coverage until you have seen it deliver.
+- **The same input can mean opposite things in two engines.** An empty list meant "nothing" to one and "everything" to the other. Check what the data means, not just its shape.
 - **Make every move reversible.** A report, a dry run and an undo made it safe to go one account at a time.
 
 ## Read more
