@@ -45,7 +45,7 @@
     - Cut Form Permissions load time from **~1m → 10-25s** and memory use **6.4GB → 0.43GB**, eliminating crashes, by paginating, cutting sequential API calls, and optimizing FE calculations and BE queries (CTEs).
     - Improved P75 load time of Analytics by **13%** by eliminating **41-97%** of unnecessary API calls on key pages (verified on Datadog); optimized Assigning & Mentioning to serve **20k+ users**.
     - Built the FE for flagship launches: **Operator Report, User Roles (enterprise RBAC), Incident Analytics, and Cases-as-Feedback.**
-    - Cut a scheduled SLA job from **~11 min** with recurring timeouts to **~3 min** with none (**3.5× US, 5× SG**).
+    - Made a batch SLA job **3.8–5× faster** (**~10 → ~3 min**) and **~80% cheaper**, ending its timeouts.
     - Led the migration from Redux to Zustand, reducing boilerplate and improving TypeScript.
     - Added credential redaction to all outbound request logs.
 - Automation (Workflows):

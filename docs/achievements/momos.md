@@ -490,9 +490,9 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 
 **When:** 2026-12 · **Tags:** `reliability` `backend` `performance` `data`
 
-- **CV bullet:** Cut a scheduled SLA job from ~11 min with recurring timeouts to ~3 min with none (3.5× US, 5× SG).
-- **Short:** Made a timing-out SLA job 3.5 to 5 times faster.
-- **Details:** The two-hourly job that labels SLA breaches hit its 900 s limit on 12 of 84 US runs. About 94% of its writes re-saved breaches it had already recorded, each firing a database trigger. Rewrote it to insert only new breaches, stopped reading resolved tickets, narrowed the look-back from 30 to 7 days after measuring the query on the largest account, and replaced a transaction wrapper that cloned the database schema on every call. US median 643 s → 184 s and Singapore 344 s → 69 s, with no timeouts since.
+- **CV bullet:** Made a batch SLA job 3.8–5× faster (~10 → ~3 min) and ~80% cheaper, ending its timeouts.
+- **Short:** Made a timing-out SLA job 3.8 to 5 times faster and ~80% cheaper.
+- **Details:** The two-hourly job that labels SLA breaches hit its 900 s limit 13 times in one week in the US and twice in Singapore. On the largest account, about 94% of its writes re-saved breaches it had already recorded, each firing a database trigger. Rewrote it to insert only new breaches, stopped reading resolved tickets, narrowed the look-back from 30 to 7 days after measuring the query on the largest account, and replaced a transaction wrapper that cloned the database schema on every call. Over the following week the typical US run went from 623 s to 162 s (3.8× faster) and Singapore from 339 s to 68 s (5×), the slowest runs stayed under 300 s, there were no timeouts or failures in 8 days, and compute cost fell 78% in the US and 81% in Singapore.
 - **Sources:** release ticket verification (2026-12); merged PR history; work log
 
 ### Observability and alerting hardening
