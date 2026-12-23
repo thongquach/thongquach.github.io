@@ -401,13 +401,13 @@ Software Engineer, 8/2024 – present. American startup: an all-in-one engagemen
 
 ### Owned CI/CD and halved test time
 
-**When:** 2026-06 – 2026-11 · **Tags:** `ci-cd` `devex` `testing`
+**When:** 2026-06 – 2026-12 · **Tags:** `ci-cd` `devex` `testing`
 
-- **CV bullet:** Owned FE CI/CD: moved checks to self-hosted runners, wired the FEv2 unit test suite into CI, and cut test time ~50% (E2E 15 → 8 min, unit 11–17 → ~5 min).
-- **Short:** Halved CI test time and moved checks to self-hosted runners.
-- **Details:** Sharded unit tests, cancelled superseded runs, linted only changed files, moved component specs from E2E to unit tests, made lint rules fail the build, added required-check branch rules, and removed the spell checker from five repos.
+- **CV bullet:** Owned CI/CD across 4 repos: self-hosted runners, sharded suites, Cypress → Jest; PR checks 17 → ~7 min on the legacy FE and 20–30% faster on the rest while test suites doubled.
+- **Short:** Halved CI test time, then won it back when the test suites doubled.
+- **Details:** Sharded unit tests, cancelled superseded runs, linted only changed files, moved component specs from E2E to unit tests, made lint rules fail the build, added required-check branch rules, and removed the spell checker from five repos. Two months later the test suites had doubled and CI was as slow as before, so I measured again across all four repos and did a third round: replaced the legacy frontend's Cypress browser tests with Jest (about 16 → 3 min), split the second web app's and the new backend's tests into more parallel shards, stopped those shards rebuilding their dependencies, and removed jobs that did nothing. Typical PR wait went from 17 to about 7 min on the legacy frontend, 13 to 9 on the second web app, 16 to 13 on the legacy backend and 8 to 6 on the new backend. Every change was challenged by an adversarial reviewer before its PR opened.
 - **Also written as:** TomQuach_27102026: "Owned CI/CD across FE and BE ... cut test times (Cypress 15–20 → 7–8 min, BE p90 PR wait 24 → 17 min) with sharding, parallel suites and caching." The most recent CV's FE figures are kept as the main bullet; the BE figure is a valid alternative for backend roles.
-- **Sources:** TomQuach_01122026.docx; TomQuach_27102026; TomQuach_CV_v3; TomQuach_09092026; CV artifact (m20); merged PR history (18 PRs); work log
+- **Sources:** TomQuach_01122026.docx; TomQuach_27102026; TomQuach_CV_v3; TomQuach_09092026; CV artifact (m20); merged PR history (about 30 PRs); work log
 - **Write-up:** [Speeding up CI across four repos](../writing/ci-and-tooling/speeding-up-ci.md)
 - **Write-up:** [CSpell in practice, and why we removed it](../writing/ci-and-tooling/spell-checking-with-cspell.md)
 

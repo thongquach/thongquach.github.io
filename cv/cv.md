@@ -40,7 +40,7 @@
 - Web & Platform:
     - Implemented the first feature in the new FEv2 codebase, embedded into the host FEv1 via iFrame, and cut its P95 load time **60%** (10s → 4s) and payload **6.6MB → 1.5MB** with a CDN, pre-compressed assets and immutable cache headers.
     - Led i18n migration from POC to GA as **FE Lead** — **12 languages, 30 modules** across FE and backend notifications, with hooks, glossary, key generation and Claude skills. Zero regressions.
-    - Owned FE CI/CD: moved checks to self-hosted runners, wired the FEv2 unit test suite into CI, and cut test time **~50%** (E2E 15 → 8 min, unit 11–17 → ~5 min).
+    - Owned CI/CD across 4 repos: self-hosted runners, sharding, Cypress → Jest; cut test time **~50%**, then PR checks **17 → ~7 min** after suites doubled.
     - Built the company-wide **type-safe feature flag system**, deprecating legacy hooks, unifying v1/v2 behavior, and driving post-GA flag cleanup.
     - Cut Form Permissions load time from **~1m → 10-25s** and memory use **6.4GB → 0.43GB**, eliminating crashes, by paginating, cutting sequential API calls, and optimizing FE calculations and BE queries (CTEs).
     - Improved P75 load time of Analytics by **13%** by eliminating **41-97%** of unnecessary API calls on key pages (verified on Datadog); optimized Assigning & Mentioning to serve **20k+ users**.

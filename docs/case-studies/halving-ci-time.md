@@ -6,15 +6,16 @@ description: How I cut frontend test time by about half at Momos, by measuring f
 
 <div class="tq-cs-meta" markdown>
 - **Role** Owner of frontend CI/CD at Momos, working across the two web frontends and the legacy backend
-- **When** 2026-09-30 to 2026-10-29
+- **When** 2026-09-30 to 2026-10-29, and a third round in December 2026
 - **Stack** Cypress, unit test suites (swc and ts-jest), test sharding, dependency caching, self-hosted runners, GitHub branch protection rules
-- **Result** About 50% less test time, with no change to the product
+- **Result** About 50% less test time, with no change to the product; when the test suites doubled, a third round won the time back
 </div>
 
 <div class="tq-stats">
   <div class="tq-stat"><strong>~50%</strong><span>less test time across the frontend repos</span></div>
   <div class="tq-stat"><strong>11–17 → ~5 min</strong><span>unit tests in the second web app</span></div>
   <div class="tq-stat"><strong>~11.5 → ~5.5 min</strong><span>backend Lambda test job</span></div>
+  <div class="tq-stat"><strong>17 → ~7 min</strong><span>legacy frontend PR wait after round 3</span></div>
 </div>
 
 ## The problem
@@ -65,6 +66,20 @@ An "install" job ran first, and every other job waited for it. Each job could re
 
 Faster CI only helps if merges are actually blocked by it. On one repo the main branch had stayed red on unit tests for seven pushes in a row and nothing stopped the merges. I had lint, unit tests and type-check made required checks. When tests are sharded, I require the single combined "Unit tests" job, so the rule does not break when the shard count changes.
 
+### 5. Round 3: when the gains wore off
+
+Two months later CI was as slow as before. None of my changes had been undone. The test suites had simply doubled: the backend went from 728 to 1,451 test files, the second web app from 313 to 631, and the new backend from 272 to 663. More jobs per run also meant longer queues for the shared runners. And on the legacy frontend, the Cypress browser tests were still the last job to finish in every run, so the October work there never showed.
+
+So I measured all four repos again and made a third round of changes:
+
+- **Legacy frontend:** I replaced the Cypress browser tests with Jest. They were component tests, so they did not need a browser, and they now take about 3 minutes instead of 16. Switching surfaced 11 test files added since October that had never run in any CI job; I fixed them without changing what they assert.
+- **Second web app and new backend:** I split the tests into more parallel shards. I also found that the shard setting was part of the build cache key, so each shard rebuilt everything. Fixing that cut the slowest shard from about 9 to 6 minutes.
+- **Everywhere:** a new push to a PR now cancels the outdated run, and I removed jobs that only printed "skip" or repeated work done elsewhere. This frees the shared runners rather than shortening one PR.
+
+An adversarial reviewer tried to break every change before its PR opened, and I dropped one change whose test run showed no gain.
+
+Sharding is not free: the two sharded repos now use more runner minutes per PR, in exchange for a shorter wait. And the biggest delay was never CI. A merged change still waits 2 to 4 days for the weekly release.
+
 ## Results
 
 | Area | Before | After |
@@ -75,14 +90,19 @@ Faster CI only helps if merges are actually blocked by it. On one repo the main 
 | Second web app, PR checks (round 2) | ~13 min | ~8 min |
 | Backend, build and lint | 10-14 min | ~4.5 min |
 | Backend, Lambda test job | ~11.5 min | ~5.5 min |
+| Round 3, legacy frontend PR wait | ~17 min | ~7 min (early figure) |
+| Round 3, second web app PR wait | ~13 min | ~9 min |
+| Round 3, legacy backend PR wait | ~16 min | ~13 min |
+| Round 3, new backend PR wait | ~8 min | ~6 min |
 
-Across the frontend repos, test time fell by about half: browser tests from 15 to 8 minutes, and unit tests from 11-17 to about 5 minutes. The backend build and lint time applies when the type-check result comes from cache.
+Across the frontend repos, test time fell by about half: browser tests from 15 to 8 minutes, and unit tests from 11-17 to about 5 minutes. The backend build and lint time applies when the type-check result comes from cache. Round 3 figures compare the week before the changes with PRs that ran on the new setup; the legacy frontend's is from only 7 runs.
 
 ## What I learned
 
 - **Fix the longest job first.** Optimizing anything else does not change the wait.
 - **A step that "takes 8 to 25 minutes" may be a machine problem, not a test problem.** The same suite ran about 3 times slower on some runners, so I check the machine before tuning the tests.
 - **Test the effect of every setting.** One cache option was silently ignored because the installed tool was too old to read it. I now check that the cache is really written.
+- **A speed-up decays as the code grows.** Measure again a few months later, not just once after the change.
 - **Treat required-check names as an interface.** If a job is renamed, merges can get stuck waiting for a check that never reports.
 
 ## Read more

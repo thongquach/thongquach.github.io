@@ -24,7 +24,7 @@ Four projects told end to end: the problem, what I did, the measured results and
 -   <span class="metric">~50% faster tests</span>
     **[Halving CI test time](halving-ci-time.md)**
 
-    Measured CI before touching it, then changed only CI and test setup. Browser tests went from 15 to 8 minutes, unit tests from 11–17 to about 5.
+    Measured CI before touching it, then changed only CI and test setup. Browser tests went from 15 to 8 minutes, unit tests from 11–17 to about 5. When the test suites doubled, a third round cut the legacy frontend PR wait from 17 to about 7 minutes.
 
 -   <span class="metric">End to end</span>
     **[Migrating customer automations to a new workflow engine](automation-platform-migration.md)**
